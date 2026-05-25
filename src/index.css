@@ -1,0 +1,197 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Lora", Georgia, Cambria, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-olive-50: #f5f5f0;
+  --color-olive-100: #eef2e6;
+  --color-olive-200: #dce3cf;
+  --color-olive-600: #6e6e4e;
+  --color-olive-700: #5D5D42;
+  --color-olive-850: #4B4B35;
+  --color-olive-800: #5A5A40;
+  --color-olive-900: #3d3d2c;
+  
+  --color-stone-50: #fcfcfc;
+  --color-stone-100: #f5f5f0;
+  --color-stone-150: #e9e9df;
+  --color-stone-200: #deded0;
+  --color-stone-300: #c7c7b8;
+  --color-stone-400: #abab97;
+  --color-stone-500: #8f8f7c;
+  --color-stone-600: #757563;
+  --color-stone-700: #5c5c4d;
+  --color-stone-800: #424237;
+  --color-stone-900: #292922;
+  --color-stone-950: #1a1a15;
+}
+
+/* System-wide Dark Mode Class overrides */
+.dark {
+  --color-stone-50: #12120e;
+  --color-stone-100: #1b1b15;
+  --color-stone-150: #25251d;
+  --color-stone-200: #33332a;
+  --color-stone-300: #4c4c3e;
+  --color-stone-400: #7e7e6b;
+  --color-stone-500: #969680;
+  --color-stone-600: #b0b09b;
+  --color-stone-700: #cccccc;
+  --color-stone-800: #e3e3d3;
+  --color-stone-900: #f7f7f2;
+  --color-stone-950: #ffffff;
+
+  --color-olive-50: #1e1e19;
+  --color-olive-100: #2b2b22;
+  --color-olive-200: #3d3d30;
+  --color-olive-600: #939673;
+  --color-olive-702: #adb28a;
+  --color-olive-700: #a9ad85;
+  --color-olive-800: #c7cfaa;
+  --color-olive-850: #dfebd4;
+  --color-olive-900: #f5f7ed;
+}
+
+/* Element classes mapped to Dark Theme standards */
+.dark, .dark * {
+  &.bg-white {
+    background-color: #171712 !important;
+  }
+}
+
+.dark {
+  background-color: #11110d !important;
+  color: #e3e3d3 !important;
+}
+
+.dark .bg-white {
+  background-color: #1a1a15 !important;
+}
+
+.dark .bg-stone-100 {
+  background-color: #11110d !important;
+}
+
+.dark .bg-stone-50 {
+  background-color: #161611 !important;
+}
+
+.dark .bg-stone-50\/80 {
+  background-color: rgba(22, 22, 17, 0.8) !important;
+}
+
+.dark .text-stone-950,
+.dark .text-stone-900,
+.dark .text-stone-850,
+.dark .text-stone-800 {
+  color: #fcfcfc !important;
+}
+
+.dark .text-stone-707,
+.dark .text-stone-705,
+.dark .text-stone-700,
+.dark .text-stone-650,
+.dark .text-stone-605,
+.dark .text-stone-600,
+.dark .text-stone-505,
+.dark .text-stone-500 {
+  color: #bcbcab !important;
+}
+
+.dark .border-stone-200 {
+  border-color: #33332a !important;
+}
+
+.dark .border-stone-150 {
+  border-color: #25251d !important;
+}
+
+.dark .border-slate-200 {
+  border-color: #33332a !important;
+}
+
+.dark .bg-slate-50 {
+  background-color: #141410 !important;
+}
+
+.dark .bg-slate-100 {
+  background-color: #21211a !important;
+}
+
+.dark .text-slate-800 {
+  color: #deded0 !important;
+}
+
+.dark .text-slate-400 {
+  color: #8f8f79 !important;
+}
+
+.dark .text-slate-500 {
+  color: #abab95 !important;
+}
+
+.dark .bg-indigo-600 {
+  background-color: #5551da !important;
+}
+.dark .hover\:bg-indigo-700:hover {
+  background-color: #433ec8 !important;
+}
+
+.dark input, .dark select, .dark textarea {
+  background-color: #1c1c16 !important;
+  border-color: #33332a !important;
+  color: #f7f7f2 !important;
+}
+
+.dark input:focus, .dark select:focus, .dark textarea:focus {
+  border-color: var(--color-olive-600) !important;
+}
+
+/* Key Micro-animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Base Form Styling overrides for sleek look */
+input, select, textarea {
+  transition: all 0.2s ease-in-out;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--color-olive-600) !important;
+  box-shadow: 0 0 0 3px rgba(90, 90, 64, 0.15);
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
